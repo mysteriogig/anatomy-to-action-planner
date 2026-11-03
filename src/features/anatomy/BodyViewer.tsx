@@ -55,6 +55,7 @@ export interface BodyViewerProps {
   pulsePrimary?: boolean;
   className?: string;
   onReady?: () => void;
+  onRequestReset?: () => void;
   label?: string;
 }
 
@@ -81,6 +82,7 @@ export function BodyViewer({
   pulsePrimary = false,
   className,
   onReady,
+  onRequestReset,
   label = "Interactive 3D anatomy model",
 }: BodyViewerProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -93,6 +95,7 @@ export function BodyViewer({
       aria-label={label}
       className={className}
       data-testid="body-viewer"
+      onDoubleClick={onRequestReset}
     >
       <Canvas
         dpr={[1, 1.5]}
