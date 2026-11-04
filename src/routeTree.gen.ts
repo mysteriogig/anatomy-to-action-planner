@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as PrioritiesRouteImport } from './routes/priorities'
 import { Route as ExercisesIndexRouteImport } from './routes/exercises.index'
 import { Route as ExercisesIdRouteImport } from './routes/exercises.$id'
@@ -18,6 +19,11 @@ import { Route as MusclesSlugRouteImport } from './routes/muscles.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrioritiesRoute = PrioritiesRouteImport.update({
@@ -43,6 +49,7 @@ const MusclesSlugRoute = MusclesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
   '/exercises/$id': typeof ExercisesIdRoute
   '/muscles/$slug': typeof MusclesSlugRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
   '/exercises/$id': typeof ExercisesIdRoute
   '/muscles/$slug': typeof MusclesSlugRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
   '/exercises/$id': typeof ExercisesIdRoute
   '/muscles/$slug': typeof MusclesSlugRoute
@@ -66,12 +75,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/priorities' | '/exercises/$id' | '/muscles/$slug' | '/exercises/'
+    | '/'
+    | '/planner'
+    | '/priorities'
+    | '/exercises/$id'
+    | '/muscles/$slug'
+    | '/exercises/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/priorities' | '/exercises/$id' | '/muscles/$slug' | '/exercises'
+  to:
+    | '/'
+    | '/planner'
+    | '/priorities'
+    | '/exercises/$id'
+    | '/muscles/$slug'
+    | '/exercises'
   id:
     | '__root__'
     | '/'
+    | '/planner'
     | '/priorities'
     | '/exercises/$id'
     | '/muscles/$slug'
@@ -80,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlannerRoute: typeof PlannerRoute
   PrioritiesRoute: typeof PrioritiesRoute
   ExercisesIdRoute: typeof ExercisesIdRoute
   MusclesSlugRoute: typeof MusclesSlugRoute
@@ -93,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/priorities': {
@@ -128,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlannerRoute: PlannerRoute,
   PrioritiesRoute: PrioritiesRoute,
   ExercisesIdRoute: ExercisesIdRoute,
   MusclesSlugRoute: MusclesSlugRoute,
