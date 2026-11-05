@@ -755,6 +755,46 @@ export const EXERCISES: Exercise[] = [
     source: "seeded",
   },
   {
+    id: "band-pull-apart",
+    name: "Band Pull-Apart",
+    category: "isolation",
+    pattern: "horizontal-pull",
+    equipment: ["resistance_bands", "resistance_tubes"],
+    difficulty: "beginner",
+    primary: ["MUS-00010"],
+    secondary: ["MUS-00011", "MUS-00006", "MUS-00008"],
+    stabilizers: ["MUS-00007", "MUS-00020"],
+    unilateral: false,
+    startingPosition:
+      "Hold a band at shoulder height with an overhand grip, hands shoulder-width, arms straight in front of you.",
+    steps: [
+      "Keep the elbows locked straight and the shoulders down.",
+      "Pull the band apart by squeezing the shoulder blades together.",
+      "Bring the band to the chest, arms ending in a T shape.",
+      "Pause briefly at the strongest contraction.",
+      "Return slowly with the band under tension the whole time.",
+    ],
+    breathing: "Exhale pulling apart, inhale returning.",
+    mechanics:
+      "Scapular retraction with shoulder horizontal abduction; rhomboid major and minor draw the blades together, the rear delts abduct the arms.",
+    rangeOfMotion: "Arms from extended in front to a wide T at chest height, blades fully retracted.",
+    mistakes: [
+      "Shrugging the shoulders up to finish the rep.",
+      "Bending the elbows and rowing instead of pulling apart.",
+      "Using a band tension too heavy to control the return.",
+    ],
+    safety: "High reps, controlled tempo — this is a posture builder, not a max lift.",
+    alternatives: [
+      { id: "seated-cable-row", relation: "related" },
+      { id: "reverse-pec-deck", relation: "same-primary-muscle" },
+    ],
+    variations: [
+      { name: "Overhand vs underhand grip", note: "Underhand adds biceps and slightly different rear-delt line." },
+      { name: "High-to-low pull-apart", note: "Angle the band downward for more lower-trap work." },
+    ],
+    source: "seeded",
+  },
+  {
     id: "dumbbell-shrug",
     name: "Dumbbell Shrug",
     category: "isolation",
