@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as PrioritiesRouteImport } from './routes/priorities'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as TrackerRouteImport } from './routes/tracker'
 import { Route as ExercisesIndexRouteImport } from './routes/exercises.index'
@@ -31,6 +32,11 @@ const PlannerRoute = PlannerRouteImport.update({
 const PrioritiesRoute = PrioritiesRouteImport.update({
   id: '/priorities',
   path: '/priorities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgressRoute = ProgressRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/tracker': typeof TrackerRoute
   '/exercises/$id': typeof ExercisesIdRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/tracker': typeof TrackerRoute
   '/exercises/$id': typeof ExercisesIdRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/planner': typeof PlannerRoute
   '/priorities': typeof PrioritiesRoute
+  '/profile': typeof ProfileRoute
   '/progress': typeof ProgressRoute
   '/tracker': typeof TrackerRoute
   '/exercises/$id': typeof ExercisesIdRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/planner'
     | '/priorities'
+    | '/profile'
     | '/progress'
     | '/tracker'
     | '/exercises/$id'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/planner'
     | '/priorities'
+    | '/profile'
     | '/progress'
     | '/tracker'
     | '/exercises/$id'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/planner'
     | '/priorities'
+    | '/profile'
     | '/progress'
     | '/tracker'
     | '/exercises/$id'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PlannerRoute: typeof PlannerRoute
   PrioritiesRoute: typeof PrioritiesRoute
+  ProfileRoute: typeof ProfileRoute
   ProgressRoute: typeof ProgressRoute
   TrackerRoute: typeof TrackerRoute
   ExercisesIdRoute: typeof ExercisesIdRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/priorities'
       fullPath: '/priorities'
       preLoaderRoute: typeof PrioritiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/progress': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PlannerRoute: PlannerRoute,
   PrioritiesRoute: PrioritiesRoute,
+  ProfileRoute: ProfileRoute,
   ProgressRoute: ProgressRoute,
   TrackerRoute: TrackerRoute,
   ExercisesIdRoute: ExercisesIdRoute,
