@@ -201,6 +201,42 @@ export const EXERCISES: Exercise[] = [
     source: "seeded",
   },
   {
+    id: "scapular-push-up",
+    name: "Scapular Push-Up (Protraction)",
+    category: "isolation",
+    pattern: "anti-extension",
+    equipment: ["bodyweight"],
+    difficulty: "beginner",
+    primary: ["MUS-00003"],
+    secondary: ["MUS-00002", "MUS-00020"],
+    stabilizers: ["MUS-00001", "MUS-00017"],
+    unilateral: false,
+    startingPosition:
+      "Set up in a high plank with straight arms, hands under the shoulders and the body in one rigid line.",
+    steps: [
+      "Lock the elbows completely — they stay straight the entire set.",
+      "Let the chest sink slightly by letting the shoulder blades glide together (retraction).",
+      "Push the floor away hard to spread the shoulder blades apart (protraction).",
+      "Move slowly between the two positions, keeping everything else still.",
+    ],
+    breathing: "Inhale as the blades come together, exhale pushing them apart.",
+    mechanics:
+      "Pure scapular motion against a locked elbow: the serratus anterior protracts the scapula; the pectoralis minor assists from underneath the chest.",
+    rangeOfMotion: "Shoulder blades from squeezed together to maximally spread apart, arms and trunk otherwise frozen.",
+    mistakes: [
+      "Bending the elbows, which turns it into a partial push-up.",
+      "Hips sagging and losing the plank line.",
+      "Rushing tiny reps instead of full blade travel.",
+    ],
+    safety: "Keep the wrists stacked; if they complain, do the set on fists or push-up handles.",
+    alternatives: [{ id: "push-up", relation: "related" }],
+    variations: [
+      { name: "Wall scapular push-up", note: "Standing version for beginners." },
+      { name: "Feet-elevated scapular push-up", note: "Loads the serratus progressively harder." },
+    ],
+    source: "seeded",
+  },
+  {
     id: "cable-crossover-fly",
     name: "Cable Crossover Fly",
     category: "isolation",
@@ -715,6 +751,46 @@ export const EXERCISES: Exercise[] = [
     variations: [
       { name: "Close-grip (V-handle) row", note: "Elbows in; strong lat contraction." },
       { name: "Wide-grip row", note: "Elbows out; more upper back and rhomboid work." },
+    ],
+    source: "seeded",
+  },
+  {
+    id: "band-pull-apart",
+    name: "Band Pull-Apart",
+    category: "isolation",
+    pattern: "horizontal-pull",
+    equipment: ["resistance_bands", "resistance_tubes"],
+    difficulty: "beginner",
+    primary: ["MUS-00010"],
+    secondary: ["MUS-00011", "MUS-00006", "MUS-00008"],
+    stabilizers: ["MUS-00007", "MUS-00020"],
+    unilateral: false,
+    startingPosition:
+      "Hold a band at shoulder height with an overhand grip, hands shoulder-width, arms straight in front of you.",
+    steps: [
+      "Keep the elbows locked straight and the shoulders down.",
+      "Pull the band apart by squeezing the shoulder blades together.",
+      "Bring the band to the chest, arms ending in a T shape.",
+      "Pause briefly at the strongest contraction.",
+      "Return slowly with the band under tension the whole time.",
+    ],
+    breathing: "Exhale pulling apart, inhale returning.",
+    mechanics:
+      "Scapular retraction with shoulder horizontal abduction; rhomboid major and minor draw the blades together, the rear delts abduct the arms.",
+    rangeOfMotion: "Arms from extended in front to a wide T at chest height, blades fully retracted.",
+    mistakes: [
+      "Shrugging the shoulders up to finish the rep.",
+      "Bending the elbows and rowing instead of pulling apart.",
+      "Using a band tension too heavy to control the return.",
+    ],
+    safety: "High reps, controlled tempo — this is a posture builder, not a max lift.",
+    alternatives: [
+      { id: "seated-cable-row", relation: "related" },
+      { id: "reverse-pec-deck", relation: "same-primary-muscle" },
+    ],
+    variations: [
+      { name: "Overhand vs underhand grip", note: "Underhand adds biceps and slightly different rear-delt line." },
+      { name: "High-to-low pull-apart", note: "Angle the band downward for more lower-trap work." },
     ],
     source: "seeded",
   },
@@ -1964,6 +2040,43 @@ export const EXERCISES: Exercise[] = [
     ],
     variations: [
       { name: "Standing cross-body adduction", note: "Slightly higher cable for a longer lever arm." },
+    ],
+    source: "seeded",
+  },
+  {
+    id: "cable-hip-abduction",
+    name: "Cable Hip Abduction (Standing)",
+    category: "isolation",
+    pattern: "hip-abduction",
+    equipment: ["cable_low", "cable_adjustable"],
+    difficulty: "beginner",
+    primary: ["MUS-00038", "MUS-00025"],
+    secondary: ["MUS-00026"],
+    stabilizers: ["MUS-00024", "MUS-00020"],
+    unilateral: true,
+    startingPosition:
+      "Ankle cuff attached to a low pulley, stand side-on to the machine with the cuffed leg on the far side, holding the frame for support.",
+    steps: [
+      "Stand tall and brace — the trunk should not sway.",
+      "Sweep the cuffed leg outward away from the body against the cable.",
+      "Pause at the widest comfortable position.",
+      "Return slowly, resisting the pull back toward the machine.",
+    ],
+    breathing: "Exhale sweeping out, inhale returning.",
+    mechanics:
+      "Hip abduction around a fixed pelvis; the gluteus medius is the prime mover, with the gluteus minimus and TFL assisting through the deep abductor group.",
+    rangeOfMotion: "Leg from beside the stance leg to roughly 30–45° outward.",
+    mistakes: [
+      "Leaning the torso away to heave the leg up.",
+      "Rotating the pelvis open instead of moving the hip joint.",
+    ],
+    safety: "Stop short of hip pinching; small controlled range beats forced end-range reps.",
+    alternatives: [
+      { id: "machine-hip-abduction", relation: "similar-movement" },
+      { id: "band-lateral-walk", relation: "same-primary-muscle" },
+    ],
+    variations: [
+      { name: "45-degree lean abduction", note: "Lean slightly toward the machine to bias the upper glutes." },
     ],
     source: "seeded",
   },

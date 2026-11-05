@@ -57,12 +57,12 @@ export function LinkButton({
   className,
 }: {
   to: string;
-  params?: Record<string, string>;
-  search?: Record<string, unknown>;
+  params?: Record<string, string> | undefined;
+  search?: Record<string, unknown> | undefined;
   children: ReactNode;
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  className?: string;
+  variant?: ButtonVariant | undefined;
+  size?: ButtonSize | undefined;
+  className?: string | undefined;
 }) {
   return (
     <Link
@@ -93,8 +93,8 @@ export function Chip({
   active?: boolean;
   onClick?: () => void;
   children: ReactNode;
-  color?: string;
-  className?: string;
+  color?: string | undefined;
+  className?: string | undefined;
 }) {
   return (
     <button
@@ -114,8 +114,13 @@ export function Chip({
   );
 }
 
+// ── Page body (mobile bottom-nav clearance + desktop sidebar offset) ──
+export function PageBody({ children, className }: { children: ReactNode; className?: string | undefined }) {
+  return <div className={cx("pb-24 lg:pl-20", className)}>{children}</div>;
+}
+
 // ── Badge ──────────────────────────────────────────────────────
-export function Badge({ color = "var(--color-primary)", children }: { color?: string; children: ReactNode }) {
+export function Badge({ color = "var(--color-primary)", children }: { color?: string | undefined; children: ReactNode }) {
   return (
     <span
       className="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
@@ -127,7 +132,7 @@ export function Badge({ color = "var(--color-primary)", children }: { color?: st
 }
 
 // ── Section title ──────────────────────────────────────────────
-export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
+export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode | undefined }) {
   return (
     <div className="flex items-center justify-between">
       <h2 className="haptic-label text-[11px] text-foreground-muted">{children}</h2>
@@ -137,12 +142,12 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
 }
 
 // ── Panel ──────────────────────────────────────────────────────
-export function Panel({ children, className }: { children: ReactNode; className?: string }) {
+export function Panel({ children, className }: { children: ReactNode; className?: string | undefined }) {
   return <div className={cx("panel p-4", className)}>{children}</div>;
 }
 
 // ── Stat tile ──────────────────────────────────────────────────
-export function StatTile({ label, value, hint, accent }: { label: string; value: ReactNode; hint?: string; accent?: string }) {
+export function StatTile({ label, value, hint, accent }: { label: string; value: ReactNode; hint?: string | undefined; accent?: string | undefined }) {
   return (
     <div className="panel-soft flex flex-col gap-0.5 p-3">
       <span className="text-[10px] uppercase tracking-wider text-foreground-muted">{label}</span>
@@ -221,7 +226,7 @@ export function Stepper({
 }
 
 // ── Empty state ────────────────────────────────────────────────
-export function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
+export function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode | undefined }) {
   return (
     <div className="panel-soft flex flex-col items-center gap-2 rounded-2xl px-6 py-10 text-center">
       <div className="text-4xl">◍</div>
@@ -233,7 +238,7 @@ export function EmptyState({ title, body, action }: { title: string; body: strin
 }
 
 // ── Page header with back ──────────────────────────────────────
-export function PageHeader({ title, subtitle, back, action }: { title: string; subtitle?: string; back?: string; action?: ReactNode }) {
+export function PageHeader({ title, subtitle, back, action }: { title: string; subtitle?: string | undefined; back?: string | undefined; action?: ReactNode | undefined }) {
   return (
     <div className="mb-4 flex items-start justify-between gap-3">
       <div>
