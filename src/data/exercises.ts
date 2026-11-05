@@ -201,6 +201,42 @@ export const EXERCISES: Exercise[] = [
     source: "seeded",
   },
   {
+    id: "scapular-push-up",
+    name: "Scapular Push-Up (Protraction)",
+    category: "isolation",
+    pattern: "anti-extension",
+    equipment: ["bodyweight"],
+    difficulty: "beginner",
+    primary: ["MUS-00003"],
+    secondary: ["MUS-00002", "MUS-00020"],
+    stabilizers: ["MUS-00001", "MUS-00017"],
+    unilateral: false,
+    startingPosition:
+      "Set up in a high plank with straight arms, hands under the shoulders and the body in one rigid line.",
+    steps: [
+      "Lock the elbows completely — they stay straight the entire set.",
+      "Let the chest sink slightly by letting the shoulder blades glide together (retraction).",
+      "Push the floor away hard to spread the shoulder blades apart (protraction).",
+      "Move slowly between the two positions, keeping everything else still.",
+    ],
+    breathing: "Inhale as the blades come together, exhale pushing them apart.",
+    mechanics:
+      "Pure scapular motion against a locked elbow: the serratus anterior protracts the scapula; the pectoralis minor assists from underneath the chest.",
+    rangeOfMotion: "Shoulder blades from squeezed together to maximally spread apart, arms and trunk otherwise frozen.",
+    mistakes: [
+      "Bending the elbows, which turns it into a partial push-up.",
+      "Hips sagging and losing the plank line.",
+      "Rushing tiny reps instead of full blade travel.",
+    ],
+    safety: "Keep the wrists stacked; if they complain, do the set on fists or push-up handles.",
+    alternatives: [{ id: "push-up", relation: "related" }],
+    variations: [
+      { name: "Wall scapular push-up", note: "Standing version for beginners." },
+      { name: "Feet-elevated scapular push-up", note: "Loads the serratus progressively harder." },
+    ],
+    source: "seeded",
+  },
+  {
     id: "cable-crossover-fly",
     name: "Cable Crossover Fly",
     category: "isolation",
