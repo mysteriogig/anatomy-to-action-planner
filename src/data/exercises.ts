@@ -2044,6 +2044,43 @@ export const EXERCISES: Exercise[] = [
     source: "seeded",
   },
   {
+    id: "cable-hip-abduction",
+    name: "Cable Hip Abduction (Standing)",
+    category: "isolation",
+    pattern: "hip-abduction",
+    equipment: ["cable_low", "cable_adjustable"],
+    difficulty: "beginner",
+    primary: ["MUS-00038", "MUS-00025"],
+    secondary: ["MUS-00026"],
+    stabilizers: ["MUS-00024", "MUS-00020"],
+    unilateral: true,
+    startingPosition:
+      "Ankle cuff attached to a low pulley, stand side-on to the machine with the cuffed leg on the far side, holding the frame for support.",
+    steps: [
+      "Stand tall and brace — the trunk should not sway.",
+      "Sweep the cuffed leg outward away from the body against the cable.",
+      "Pause at the widest comfortable position.",
+      "Return slowly, resisting the pull back toward the machine.",
+    ],
+    breathing: "Exhale sweeping out, inhale returning.",
+    mechanics:
+      "Hip abduction around a fixed pelvis; the gluteus medius is the prime mover, with the gluteus minimus and TFL assisting through the deep abductor group.",
+    rangeOfMotion: "Leg from beside the stance leg to roughly 30–45° outward.",
+    mistakes: [
+      "Leaning the torso away to heave the leg up.",
+      "Rotating the pelvis open instead of moving the hip joint.",
+    ],
+    safety: "Stop short of hip pinching; small controlled range beats forced end-range reps.",
+    alternatives: [
+      { id: "machine-hip-abduction", relation: "similar-movement" },
+      { id: "band-lateral-walk", relation: "same-primary-muscle" },
+    ],
+    variations: [
+      { name: "45-degree lean abduction", note: "Lean slightly toward the machine to bias the upper glutes." },
+    ],
+    source: "seeded",
+  },
+  {
     id: "machine-hip-abduction",
     name: "Machine Hip Abduction",
     category: "isolation",
