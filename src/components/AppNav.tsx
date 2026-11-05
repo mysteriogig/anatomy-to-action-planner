@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Dumbbell, LayoutDashboard, PersonStanding, Target, UserRound, Zap } from "lucide-react";
 import { cx } from "./ui";
-
 const NAV = [
   { to: "/", label: "Explore", icon: PersonStanding },
   { to: "/exercises", label: "Exercises", icon: Dumbbell },
@@ -75,9 +74,4 @@ export function AppNav() {
       </nav>
     </>
   );
-}
-
-/** Page wrapper: adds mobile bottom padding + desktop left margin. */
-export function PageBody({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cx("pb-24 lg:pl-20", className)}>{children}</div>;
 }

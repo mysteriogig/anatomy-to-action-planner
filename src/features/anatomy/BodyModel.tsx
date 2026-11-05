@@ -14,16 +14,16 @@ export interface ActivationMap {
 
 export interface BodyModelProps {
   mode: ViewerMode;
-  selectedMuscleId?: string | null;
-  hoveredMuscleId?: string | null;
-  priorities?: Record<string, PriorityLevel>;
-  activation?: ActivationMap | null;
-  showDeep?: boolean;
-  isolated?: boolean;
-  sex?: Sex;
-  pulsePrimary?: boolean;
-  onSelect?: (muscleId: string | null) => void;
-  onHover?: (muscleId: string | null) => void;
+  selectedMuscleId?: string | null | undefined;
+  hoveredMuscleId?: string | null | undefined;
+  priorities?: Record<string, PriorityLevel> | undefined;
+  activation?: ActivationMap | null | undefined;
+  showDeep?: boolean | undefined;
+  isolated?: boolean | undefined;
+  sex?: Sex | undefined;
+  pulsePrimary?: boolean | undefined;
+  onSelect?: ((muscleId: string | null) => void) | undefined;
+  onHover?: ((muscleId: string | null) => void) | undefined;
 }
 
 // Palette (hex mirrors of the design tokens for direct material use).
@@ -122,7 +122,7 @@ export function BodyModel(props: BodyModelProps) {
           <mesh
             key={def.id}
             position={def.position}
-            rotation={def.rotation}
+            rotation={def.rotation ?? [0, 0, 0]}
             scale={scale}
             visible={!hidden}
             userData={{ muscleId: def.muscleId, meshId: def.id }}
