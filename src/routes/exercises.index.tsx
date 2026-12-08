@@ -11,7 +11,7 @@ import { Button, Chip, EmptyState, PageBody, cx } from "@/components/ui";
 export const Route = createFileRoute("/exercises/")({
   ssr: false,
   validateSearch: (search: Record<string, unknown>) => ({
-    muscle: typeof search.muscle === "string" ? search.muscle : undefined,
+    muscle: typeof search["muscle"] === "string" ? search["muscle"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/exercises/")({
       { property: "og:title", content: "Exercise Library — Muscle Map" },
       { property: "og:description", content: "Every exercise, filtered by muscle, equipment and goal." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ExerciseLibrary,
@@ -95,7 +96,7 @@ function ExerciseLibrary() {
     setPattern(null);
     setUnilateralOnly(false);
     setEquipmentFilter([]);
-    void navigate({ search: {} });
+    void navigate({ search: { muscle: undefined } });
   };
 
   const musclesInGroup = group ? MUSCLES.filter((m) => m.group === group) : MUSCLES;
@@ -275,7 +276,7 @@ function ExerciseLibrary() {
               type="button"
               onClick={() => {
                 setMuscleFilter(null);
-                void navigate({ search: {} });
+                void navigate({ search: { muscle: undefined } });
               }}
               aria-label="Clear muscle filter"
             >

@@ -18,13 +18,16 @@ export const Route = createFileRoute("/muscles/$slug")({
     const description = muscle
       ? `${muscle.name} anatomy, function and every exercise that targets it.`
       : "Muscle anatomy and exercises.";
-    return [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-    ];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
   },
   component: MuscleDetail,
 });

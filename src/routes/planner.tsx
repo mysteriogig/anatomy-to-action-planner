@@ -19,6 +19,7 @@ export const Route = createFileRoute("/planner")({
       { property: "og:title", content: "Workout Planner — Muscle Map" },
       { property: "og:description", content: "Create routines and schedule your training week." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Planner,
@@ -63,7 +64,7 @@ function Planner() {
       5: [["chest", "arms"], ["back", "core"], ["legs", "glutes"], ["shoulders", "arms"], ["legs", "core"]],
       6: [["chest", "arms"], ["back", "core"], ["legs", "glutes"], ["shoulders", "arms"], ["legs", "core"], ["chest", "back"]],
     };
-    const split = splits[Math.min(6, Math.max(2, days))] ?? splits[3];
+    const split = splits[Math.min(6, Math.max(2, days))] ?? splits[3] ?? [];
 
     const planIds: string[] = [];
     split.forEach((groups, i) => {
@@ -90,11 +91,14 @@ function Planner() {
     });
     // Fill the schedule with the generated days (Mon..Sun respecting recovery).
     const dayOrder = [1, 2, 3, 4, 5, 6, 0].slice(0, split.length);
-    dayOrder.forEach((dayIdx, i) => training.setSchedule(dayIdx, planIds[i]));
+    dayOrder.forEach((dayIdx, i) => {
+      const planId = planIds[i];
+      if (planId) training.setSchedule(dayIdx, planId);
+    });
     for (const d of [0, 1, 2, 3, 4, 5, 6]) {
       if (!dayOrder.includes(d)) training.setSchedule(d, null);
     }
-    setOpenPlan(planIds[0]);
+    setOpenPlan(planIds[0] ?? null);
   };
 
   return (
@@ -265,7 +269,7 @@ function Planner() {
                                   <div className="min-w-0">
                                     <p className="truncate text-sm font-medium">{ex?.name ?? pe.exerciseId}</p>
                                     <p className="text-[11px] text-foreground-muted">
-                                      {ex ? MUSCLE_GROUPS[getMuscleById(ex.primary[0])?.group ?? "chest"].label : ""} · rest {pe.restSec}s
+                                      {ex ? MUSCLE_GROUPS[getMuscleById(ex.primary[0] ?? "")?.group ?? "chest"].label : ""} · rest {pe.restSec}s
                                     </p>
                                   </div>
                                   <div className="flex items-center gap-0.5">

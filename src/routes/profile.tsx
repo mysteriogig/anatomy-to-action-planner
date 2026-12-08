@@ -10,8 +10,9 @@ import {
   type Goal,
   type Sex,
   type Units,
+  type UserProfile,
 } from "@/stores/user";
-import { useTraining } from "@/stores/training";
+import { useTraining, type TrainingState } from "@/stores/training";
 import { Button, Chip, PageBody, PageHeader, Panel, SectionTitle, StatTile, Toggle, cx } from "@/components/ui";
 
 export const Route = createFileRoute("/profile")({
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/profile")({
       { property: "og:title", content: "Profile & Onboarding — Muscle Map" },
       { property: "og:description", content: "Your goals, equipment and preferences." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProfileScreen,
@@ -281,7 +283,13 @@ function NumberInput({
 }
 
 // ── Settings (after onboarding) ────────────────────────────────
-function Settings({ profile, training }: { profile: ReturnType<typeof useProfile>; training: ReturnType<typeof useTraining> }) {
+function Settings({
+  profile,
+  training,
+}: {
+  profile: UserProfile & { update: (patch: Partial<UserProfile>) => void };
+  training: TrainingState;
+}) {
   const priorities = usePriorities();
   const favourites = useFavourites();
   const [confirmReset, setConfirmReset] = useState(false);
@@ -364,7 +372,7 @@ function Settings({ profile, training }: { profile: ReturnType<typeof useProfile
               </Chip>
             ))}
           </div>
-          <Link to="/exercises" search={{}} className="mt-3 inline-block text-xs text-primary underline">
+          <Link to="/exercises" search={{ muscle: undefined }} className="mt-3 inline-block text-xs text-primary underline">
             Browse the library filtered to your equipment →
           </Link>
         </Panel>

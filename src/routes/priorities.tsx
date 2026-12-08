@@ -20,6 +20,7 @@ export const Route = createFileRoute("/priorities")({
       { property: "og:title", content: "Muscle Priorities — Muscle Map" },
       { property: "og:description", content: "Personal muscle priorities, weekly frequency and coverage gaps." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PrioritiesDashboard,

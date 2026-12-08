@@ -25,6 +25,7 @@ export const Route = createFileRoute("/progress")({
       { property: "og:title", content: "Progress Analytics — Muscle Map" },
       { property: "og:description", content: "Training history by muscle, volume and strength progression." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Progress,
@@ -278,23 +279,29 @@ function LineChart({
   const w = 320;
   const h = 120;
   const pad = 24;
+  const first = points[0];
+  const last = points[points.length - 1];
+  if (!first || !last) return null;
   const ys = points.map((p) => p.y);
   const minY = Math.min(...ys) * 0.98;
   const maxY = Math.max(...ys) * 1.02;
   const xs = points.map((_, i) => pad + (i / Math.max(1, points.length - 1)) * (w - pad * 2));
   const yScale = (v: number) => h - pad - ((v - minY) / Math.max(0.001, maxY - minY)) * (h - pad * 2);
-  const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${xs[i].toFixed(1)},${yScale(p.y).toFixed(1)}`).join(" ");
-  const first = points[0];
-  const last = points[points.length - 1];
+  const path = points
+    .map((p, i) => `${i === 0 ? "M" : "L"}${(xs[i] ?? pad).toFixed(1)},${yScale(p.y).toFixed(1)}`)
+    .join(" ");
+  const firstX = xs[0] ?? pad;
+  const lastX = xs[xs.length - 1] ?? firstX;
 
   return (
     <div className={cx("rounded-xl bg-surface/40 p-3", className)}>
       <svg viewBox={`0 0 ${w} ${h}`} className="w-full">
-        <path d={`${path} L${xs[xs.length - 1]},${h - pad} L${xs[0]},${h - pad} Z`} fill={color} opacity={0.12} />
+        <path d={`${path} L${lastX},${h - pad} L${firstX},${h - pad} Z`} fill={color} opacity={0.12} />
         <path d={path} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" />
-        {xs.map((x, i) => (
-          <circle key={i} cx={x} cy={yScale(points[i].y)} r={2.5} fill={color} />
-        ))}
+        {xs.map((x, i) => {
+          const point = points[i];
+          return point ? <circle key={i} cx={x} cy={yScale(point.y)} r={2.5} fill={color} /> : null;
+        })}
       </svg>
       <div className="flex justify-between text-[10px] text-foreground-muted">
         <span>

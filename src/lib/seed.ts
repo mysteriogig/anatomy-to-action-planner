@@ -204,7 +204,9 @@ export function buildSeedSessions(): WorkoutSession[] {
 
 function parseReps(reps: string): [number, number] {
   if (reps.includes("-")) {
-    const [a, b] = reps.split("-").map((n) => parseInt(n, 10));
+    const values = reps.split("-").map((n) => parseInt(n, 10));
+    const a = values[0] ?? 1;
+    const b = values[1] ?? a;
     return [a, b];
   }
   if (reps.endsWith("s")) return [1, 1]; // timed holds — count as 1 rep

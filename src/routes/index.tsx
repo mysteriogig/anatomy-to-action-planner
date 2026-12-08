@@ -22,6 +22,7 @@ export const Route = createFileRoute("/")({
         content: "Tap a muscle, learn its function, discover every exercise that targets it.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ExploreScreen,
@@ -58,6 +59,7 @@ function ExploreScreen() {
         <div className="flex items-center gap-2">
           <Link
             to="/exercises"
+            search={{ muscle: undefined }}
             aria-label="Search exercises"
             className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface/50 text-foreground-muted tap-scale hover:text-foreground"
           >

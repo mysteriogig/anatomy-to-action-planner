@@ -18,13 +18,16 @@ export const Route = createFileRoute("/exercises/$id")({
     const description = ex
       ? `${ex.name}: muscles worked, step-by-step technique, mechanics and alternatives.`
       : "Exercise guide.";
-    return [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-    ];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
   },
   component: ExerciseDetail,
 });
@@ -35,7 +38,6 @@ function ExerciseDetail() {
   const { id } = Route.useParams();
   const ex = getExercise(id);
   const favourites = useFavourites();
-  const profile = useProfile();
   const [tab, setTab] = useState<Tab>("demonstration");
 
   if (!ex) throw notFound();
@@ -265,6 +267,7 @@ function Demonstration({ ex }: { ex: Exercise }) {
 }
 
 function Anatomy({ ex }: { ex: Exercise }) {
+  const profile = useProfile();
   const activation = useMemo(
     () => ({
       primary: new Set(ex.primary),

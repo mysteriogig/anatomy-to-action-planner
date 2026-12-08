@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, ChevronRight, Dumbbell, SkipForward, Swap, Timer, X } from "lucide-react";
+import { ArrowLeftRight, Check, ChevronRight, Dumbbell, SkipForward, Timer, X } from "lucide-react";
 import { getExercise } from "@/data/exercises";
 import { useTraining, type WorkoutSession } from "@/stores/training";
 import { substitutionOptions, RELATION_LABELS } from "@/lib/analytics";
@@ -9,7 +9,7 @@ import { Badge, Button, EmptyState, PageBody, SectionTitle, Stepper, cx } from "
 export const Route = createFileRoute("/tracker")({
   ssr: false,
   validateSearch: (search: Record<string, unknown>) => ({
-    plan: typeof search.plan === "string" ? search.plan : undefined,
+    plan: typeof search["plan"] === "string" ? search["plan"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/tracker")({
       { property: "og:title", content: "Live Workout — Muscle Map" },
       { property: "og:description", content: "Set logging and rest timer built for the gym floor." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Tracker,
@@ -56,7 +57,8 @@ function Tracker() {
       .reverse()
       .find((s) => s.completed && s.entries.some((e) => e.exerciseId === exId));
     if (!history) return null;
-    const entry = history.entries.find((e) => e.exerciseId === exId)!;
+    const entry = history.entries.find((e) => e.exerciseId === exId);
+    if (!entry) return null;
     return entry.sets.map((s) => `${s.weight > 0 ? `${s.weight}kg × ` : ""}${s.reps}`).join(" · ");
   }, [active, training.sessions]);
 
@@ -113,6 +115,7 @@ function Tracker() {
   }
 
   const entry = active.entries[0];
+  if (!entry) return null;
   const ex = getExercise(entry.exerciseId);
   if (!ex) return null;
 
@@ -266,7 +269,7 @@ function Tracker() {
 
         <div className="mt-3 grid grid-cols-3 gap-2">
           <Button variant="outline" onClick={() => setSwapOpen(!swapOpen)}>
-            <Swap size={15} /> Replace
+            <ArrowLeftRight size={15} /> Replace
           </Button>
           <Button variant="outline" onClick={() => training.skipExercise()}>
             <SkipForward size={15} /> Skip

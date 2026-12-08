@@ -1,4 +1,4 @@
-import { create } from "zustand";
+import { create, type StoreApi } from "zustand";
 import { persisted } from "./user";
 import { buildSeedPlans, buildSeedSessions, buildSeedMeasurements } from "@/lib/seed";
 
@@ -81,7 +81,9 @@ export interface BodyMeasurement {
 const uid = () =>
   (globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.floor(Math.random() * 1e6)}`);
 
-export const useTraining = persisted<TrainingState>("mm-training", (set, get) => ({
+export const useTraining = persisted<TrainingState>(
+  "mm-training",
+  (set: StoreApi<TrainingState>["setState"], get: StoreApi<TrainingState>["getState"]) => ({
   plans: buildSeedPlans(),
   schedule: [
     null, // Sunday recovery
@@ -128,7 +130,11 @@ export const useTraining = persisted<TrainingState>("mm-training", (set, get) =>
         const next = [...p.exercises];
         const target = index + dir;
         if (target < 0 || target >= next.length) return p;
-        [next[index], next[target]] = [next[target], next[index]];
+        const current = next[index];
+        const targetExercise = next[target];
+        if (!current || !targetExercise) return p;
+        next[index] = targetExercise;
+        next[target] = current;
         return { ...p, exercises: next };
       }),
     })),
@@ -199,14 +205,17 @@ export const useTraining = persisted<TrainingState>("mm-training", (set, get) =>
       const entries = s.active.entries.map((e, i) =>
         i === 0 ? { ...e, skipped: true } : e,
       );
-      const rest = entries.filter((_, i) => i !== 0);
-      return { active: { ...s.active, entries: [...rest, entries[0]] } };
+      const current = entries[0];
+      if (!current) return s;
+      const rest = entries.slice(1);
+      return { active: { ...s.active, entries: [...rest, current] } };
     }),
   replaceActiveExercise: (exerciseId) =>
     set((s: TrainingState) => {
       if (!s.active) return s;
       const entries = [...s.active.entries];
       const first = entries[0];
+      if (!first) return s;
       entries[0] = { exerciseId, sets: first.sets.map(() => ({ weight: 0, reps: 0 })) };
       return { active: { ...s.active, entries } };
     }),
@@ -225,4 +234,5 @@ export const useTraining = persisted<TrainingState>("mm-training", (set, get) =>
       };
     }),
   discardSession: () => set({ active: null }),
-}));
+  }),
+);

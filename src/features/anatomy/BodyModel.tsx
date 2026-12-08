@@ -118,40 +118,35 @@ export function BodyModel(props: BodyModelProps) {
       {meshes.map(({ def, scale, color, emissive, hidden, dimmed }) => {
         const selectable = !!def.muscleId && mode === "select" && !hidden;
         const isPrimary = pulsePrimary && mode === "activation" && !!props.activation?.primary.has(def.muscleId ?? "");
+        const pointerHandlers = selectable
+          ? {
+              onPointerDown: (e: ThreeEvent<PointerEvent>) => {
+                e.stopPropagation();
+                onSelect?.(def.muscleId ?? null);
+              },
+              onPointerOver: (e: ThreeEvent<PointerEvent>) => {
+                e.stopPropagation();
+                onHover?.(def.muscleId ?? null);
+                document.body.style.cursor = "pointer";
+              },
+              onPointerOut: () => {
+                onHover?.(null);
+                document.body.style.cursor = "default";
+              },
+            }
+          : {};
         return (
           <mesh
+            {...pointerHandlers}
             key={def.id}
             position={def.position}
             rotation={def.rotation ?? [0, 0, 0]}
             scale={scale}
             visible={!hidden}
             userData={{ muscleId: def.muscleId, meshId: def.id }}
-            ref={isPrimary ? (m) => { if (m) pulsingRefs.current.push(m); } : undefined}
-            onPointerDown={
-              selectable
-                ? (e: ThreeEvent<PointerEvent>) => {
-                    e.stopPropagation();
-                    onSelect?.(def.muscleId ?? null);
-                  }
-                : undefined
-            }
-            onPointerOver={
-              selectable
-                ? (e: ThreeEvent<PointerEvent>) => {
-                    e.stopPropagation();
-                    onHover?.(def.muscleId ?? null);
-                    document.body.style.cursor = "pointer";
-                  }
-                : undefined
-            }
-            onPointerOut={
-              selectable
-                ? () => {
-                    onHover?.(null);
-                    document.body.style.cursor = "default";
-                  }
-                : undefined
-            }
+            {...(isPrimary
+              ? { ref: (m: THREE.Mesh | null) => { if (m) pulsingRefs.current.push(m); } }
+              : {})}
           >
             {def.shape === "sphere" ? (
               <sphereGeometry args={[def.args[0], 20, 14]} />

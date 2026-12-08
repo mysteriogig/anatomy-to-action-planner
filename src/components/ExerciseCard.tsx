@@ -59,7 +59,7 @@ export function ExerciseCard({ id }: { id: string }) {
   const favourites = useFavourites();
   if (!ex) return null;
   const Icon = PATTERN_ICONS[ex.pattern] ?? Dumbbell;
-  const primaryName = ex.primary.length ? (getMuscleById(ex.primary[0])?.name ?? "") : "";
+  const primaryName = ex.primary.length ? (getMuscleById(ex.primary[0] ?? "")?.name ?? "") : "";
   const fav = favourites.ids.includes(ex.id);
 
   return (
@@ -114,7 +114,7 @@ export function ExerciseMetaChips({ id }: { id: string }) {
         ) : null;
       })}
       <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-primary">
-        {MUSCLE_GROUPS[getMuscleById(ex.primary[0])?.group ?? "chest"].label}
+        {MUSCLE_GROUPS[getMuscleById(ex.primary[0] ?? "")?.group ?? "chest"].label}
       </span>
     </div>
   );
